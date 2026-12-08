@@ -210,7 +210,7 @@ Then:
    bin/broker-sidecar.sh down my-session
    ```
 
-My version of [omp-sandbox](../omp-sandbox) does all of this when `OMP_DOCKER_BROKER_CONFIG` is set.
+My fork of [omp-sandbox](https://github.com/drosenbauer/omp-sandbox) does all of this when `OMP_DOCKER_BROKER_CONFIG` is set.
 
 Set `DOCKER_BROKER_AUDIT_DIR` to keep the audit trail as `<session>.jsonl` files on the host.
 
