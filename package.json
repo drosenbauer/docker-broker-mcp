@@ -1,0 +1,25 @@
+{
+  "name": "docker-broker-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that lets AI agents start containers from a host-defined allowlist, on isolated per-POC networks.",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "docker-broker-mcp": "src/index.ts"
+  },
+  "scripts": {
+    "start": "bun src/index.ts",
+    "start:stdio": "bun src/index.ts --stdio",
+    "test": "bun test test/",
+    "typecheck": "tsc --noEmit",
+    "e2e": "./scripts/e2e.sh"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "4.6.7"
+  }
+}
