@@ -2,7 +2,11 @@
 
 An MCP server that lets an AI agent start Docker containers for proofs of concept. The agent can only start containers from templates you approve. The broker holds the Docker socket, so the agent never touches it.
 
-The agent asks for a network, then starts one or more containers on it by template name. Containers on the same network reach each other by name, and the agent reaches them too. When it's done, `all_stop` removes everything and retires the network IDs.
+I created this using Claude for security testing with [oh-my-pi](https://omp.sh/).
+
+## How it works
+
+The agent asks for a network, then starts one or more containers on it by template name. Containers on the same network reach each other by name, and the agent reaches them too. When it's done, `all_stop` removes everything and retires the network IDs. Network IDs cannot be reused, so the agent is effectively at the start after that.
 
 ```
 agent container ──HTTP + bearer token──▶ broker container ──docker.sock──▶ Docker
@@ -188,6 +192,8 @@ docker buildx imagetools inspect redis:7-alpine --format '{{.Manifest.Digest}}'
 
 [bin/broker-sidecar.sh](bin/broker-sidecar.sh) starts a broker next to an agent container for one session.
 
+(This is why I created this tool.)
+
 ```bash
 bin/broker-sidecar.sh up my-session ~/.config/docker-broker/config.yaml my-agent-container
 # prints DOCKER_BROKER_NETWORK=..., DOCKER_BROKER_URL=..., DOCKER_BROKER_TOKEN=...
@@ -204,7 +210,7 @@ Then:
    bin/broker-sidecar.sh down my-session
    ```
 
-[omp-sandbox](../omp-sandbox) does all of this when `OMP_DOCKER_BROKER_CONFIG` is set.
+My version of [omp-sandbox](../omp-sandbox) does all of this when `OMP_DOCKER_BROKER_CONFIG` is set.
 
 Set `DOCKER_BROKER_AUDIT_DIR` to keep the audit trail as `<session>.jsonl` files on the host.
 
