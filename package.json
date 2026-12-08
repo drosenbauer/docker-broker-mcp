@@ -4,6 +4,7 @@
   "description": "MCP server that lets AI agents start containers from a host-defined allowlist, on isolated per-POC networks.",
   "type": "module",
   "private": true,
+  "license": "Apache-2.0",
   "bin": {
     "docker-broker-mcp": "src/index.ts"
   },

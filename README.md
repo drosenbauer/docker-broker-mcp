@@ -287,3 +287,7 @@ It builds the image, starts a sidecar and a stand-in agent, and runs postgres, r
 - the broker refuses to start with `BROKER_HOST=0.0.0.0` when its container publishes a port or sits on a non-internal network
 - `all_stop` retires the network ID
 - nothing is left behind
+
+## License
+
+Licensed under the [Apache License, Version 2.0](LICENSE).
