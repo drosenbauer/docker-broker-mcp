@@ -2,7 +2,7 @@
 
 An MCP server that lets an AI agent start Docker containers for proofs of concept. The agent can only start containers from templates you approve. The broker holds the Docker socket, so the agent never touches it.
 
-I created this using Claude for security testing with [oh-my-pi](https://omp.sh/).
+I created this using Claude for security testing with [oh-my-pi](https://omp.sh/) (OMP). I was using a low-refusal version of Qwen4-35B to build POCs of security vulnerabilities that I was reporting in several products. I don't trust that model to run an OMP agent with full access to my computer, so it runs within a Docker sandbox of its own. Giving omp-sandbox access to the Docker socket is effectively the same as root on the host. Not acceptable. This MCP broker is the happy medium between the two.
 
 ## How it works
 
